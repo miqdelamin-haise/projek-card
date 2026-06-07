@@ -1,0 +1,239 @@
+/* ============================================================
+   App.css — Tugas 1: Aplikasi Card Siswa
+   ============================================================ */
+
+/* ── Layout ── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+.app-header {
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e293b 100%);
+  border-bottom: 1px solid #334155;
+  padding: 48px 20px 36px;
+}
+
+.app-header__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.app-header__title {
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 800;
+  color: #f1f5f9;
+  margin: 0 0 10px;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.app-header__sub {
+  color: #94a3b8;
+  font-size: 15px;
+  margin: 0 0 32px;
+}
+
+/* Statistik header */
+.app-header__stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-stat {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 14px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 110px;
+  backdrop-filter: blur(8px);
+}
+
+.header-stat__icon  { font-size: 20px; }
+.header-stat__value { font-size: 26px; font-weight: 800; color: #f1f5f9; line-height: 1; }
+.header-stat__label { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── Main ── */
+.app-main {
+  flex: 1;
+  padding: 36px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Card Grid ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* ── Student Card ── */
+.student-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.student-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Garis aksen atas */
+.student-card__accent {
+  width: 100%;
+  height: 5px;
+  background: var(--aksen, #6366f1);
+  flex-shrink: 0;
+}
+
+/* Avatar */
+.student-card__avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+/* Info */
+.student-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.student-card__nama {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0;
+}
+
+.student-card__kelas {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--aksen, #818cf8);
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 999px;
+  padding: 2px 12px;
+}
+
+.student-card__jurusan {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Motto */
+.student-card__motto {
+  font-size: 13px;
+  color: #94a3b8;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.6;
+  padding: 0 20px;
+  border-left: none;
+  margin: 0;
+}
+
+/* Prestasi */
+.student-card__prestasi {
+  list-style: none;
+  padding: 0 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prestasi-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.prestasi-item__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Nilai bar */
+.nilai-bar {
+  width: 100%;
+  padding: 0 20px;
+}
+
+.nilai-bar__header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.nilai-bar__label { font-size: 11px; color: #64748b; }
+.nilai-bar__angka { font-size: 13px; font-weight: 700; }
+
+.nilai-bar__track {
+  height: 6px;
+  background: #0f172a;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.nilai-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+/* ── Footer ── */
+.app-footer {
+  text-align: center;
+  padding: 20px;
+  color: #475569;
+  font-size: 13px;
+  border-top: 1px solid #1e293b;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .app-header { padding: 32px 16px 24px; }
+  .app-main   { padding: 24px 16px; }
+  .card-grid  { grid-template-columns: 1fr; }
+  .app-header__stats { gap: 10px; }
+  .header-stat { padding: 10px 16px; min-width: 80px; }
+  .header-stat__value { font-size: 20px; }
+}
